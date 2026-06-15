@@ -1,3 +1,11 @@
+* Local modifications (Oqcam fork)
+
+  Date: June 2026
+
+  compute_face_normal: log the degenerate-triangle fallback and the
+  non-triangle polygon notice only once each instead of per face, to avoid
+  flooding logs on meshes with many degenerate faces.
+
 * Release 1.1
 
   Date: August 2017

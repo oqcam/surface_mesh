@@ -725,12 +725,24 @@ compute_face_normal(Face f) const {
         h = next_halfedge(h);
       }
     }
-    // TODO
-    // If we come here, then we return a unit normal
-    std::cerr << "Surface_mesh:: You should never come here. Could not find non-zero neighbour triangle" << std::endl;
+    // Degenerate triangle whose neighbours are also degenerate: fall back to a
+    // default normal. Warn once to avoid flooding logs on meshes with many
+    // degenerate faces.
+    static bool warned_degenerate_normal = false;
+    if (!warned_degenerate_normal) {
+      warned_degenerate_normal = true;
+      std::cerr << "Surface_mesh:: Could not find non-zero neighbour triangle "
+                   "for a degenerate face; using fallback normal "
+                   "(further occurrences suppressed)." << std::endl;
+    }
     return Normal(1,0,0);
   } else {  // face is a general polygon
-    std::cout << "Surface_mesh:: Polygon is not triangle" << std::endl;
+    static bool warned_polygon = false;
+    if (!warned_polygon) {
+      warned_polygon = true;
+      std::cout << "Surface_mesh:: Polygon is not triangle "
+                   "(further occurrences suppressed)" << std::endl;
+    }
     Normal n(0, 0, 0);
 
     hend = h;
